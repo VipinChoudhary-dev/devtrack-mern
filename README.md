@@ -115,7 +115,7 @@ The Node server serves the built React app and API on the configured port. For a
 
 ## Code0 development experience
 
-Code0 usage is pending. The assessment requires 3–5 actual Code0-assisted activities, including what was independently verified and the outcome. Record those after using the extension in [CODE0_ACTIVITY_LOG.md](CODE0_ACTIVITY_LOG.md).
+Code0's indexed Files view was used for four activities covering the Express API, MongoDB models, React data flow and API tests. The [activity log](CODE0_ACTIVITY_LOG.md) records how the navigator helped, the checks performed and the outcomes. The chat panel did not load during this session.
 
 ## Scope and limitations
 
