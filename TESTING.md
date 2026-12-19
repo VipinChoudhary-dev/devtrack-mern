@@ -10,7 +10,7 @@ The integration suite uses `mongodb-memory-server-core`, which may download a Mo
 
 ## Results recorded during development
 
-- `npm test` passed. Three API integration tests and one frontend test passed.
+- `npm test` passed. Four API integration tests and one frontend test passed, including concurrent issue numbering.
 - `npm run build` passed.
 - A Chrome browser walkthrough passed for project creation, issue creation and status updates, deletion, issue search and mobile navigation. No page errors were observed.
 - The screenshots in `docs/` were captured from the running application using sample data stored in MongoDB.

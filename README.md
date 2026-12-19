@@ -115,7 +115,7 @@ The Node server serves the built React app and API on the configured port. For a
 
 ## Code0 development experience
 
-Code0's indexed Files view was used for four activities covering the Express API, MongoDB models, React data flow and API tests. The [activity log](CODE0_ACTIVITY_LOG.md) records how the navigator helped, the checks performed and the outcomes. The chat panel did not load during this session.
+Code0 chat in VS Code was used for four reviews covering the Express API, MongoDB models, React data flow and API tests. Its test review suggested concurrent issue creation coverage, which was added and verified. The [activity log](CODE0_ACTIVITY_LOG.md) records the prompts, assistance, checks and outcomes.
 
 ## Scope and limitations
 

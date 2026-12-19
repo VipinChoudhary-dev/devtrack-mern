@@ -57,3 +57,11 @@ test('issues can move between projects and keep project-specific numbers', async
   await request(app).delete('/api/projects/' + first._id).expect(204);
   await request(app).delete('/api/projects/' + second._id).expect(204);
 });
+test('concurrent issue creation assigns distinct project numbers', async () => {
+  const project = (await request(app).post('/api/projects').send({ name: 'Concurrent' }).expect(201)).body;
+  const responses = await Promise.all(Array.from({ length: 8 }, (_, index) =>
+    request(app).post('/api/issues').send({ project: project._id, title: 'Issue ' + index }).expect(201)
+  ));
+  assert.deepEqual(responses.map(response => response.body.number).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8]);
+  await request(app).delete('/api/projects/' + project._id).expect(204);
+});

@@ -1,35 +1,35 @@
 # Code0 development activity log
 
-Code0's VS Code Files view indexed DevTrack and was used to navigate the modules below. The chat panel did not load during this session, so these activities used the indexed file navigator. The checks describe the source inspection and test execution completed during this session.
+Four Code0 chat reviews were run in VS Code against the DevTrack working tree during this development session. The findings were checked against the source and the automated test suite was run afterward. The reviews were performed with development assistance. Personal review by Vipin is still recommended before submission.
 
-## 1. Trace the project and issue API
+## 1. Trace project and issue creation
 
-- **Code0 activity** — Expanded `server/src` in the indexed repository and opened `app.js`.
-- **How it helped** — The file tree located the Express entry point for project and issue routes.
-- **Independent check** — Read the route handlers and followed the project lookup, issue-number allocation, and response handling.
-- **Outcome** — Confirmed that creating an issue assigns a project-specific number and returns the populated project details.
+- **Prompt** — Trace the DevTrack project and issue creation workflow from React through Express to MongoDB. Cite files and functions. Explain briefly. Do not modify files.
+- **How Code0 helped** — It connected the editor's save handler and Axios client to the Express routes and Mongoose models.
+- **Independent check** — Compared `Editor.jsx`, `api.js`, `app.js`, `models.js` and `workspace.jsx` with the trace.
+- **Outcome** — Confirmed the create routes return 201, issues receive a project-specific number, and successful saves refresh workspace data.
 
-## 2. Understand the MongoDB models
+## 2. Review database references and numbering
 
-- **Code0 activity** — Opened `models.js` from the same indexed folder.
-- **How it helped** — Located the schema definitions alongside the API implementation.
-- **Independent check** — Compared the schemas with the route handlers, including the project reference and compound issue index.
-- **Outcome** — Confirmed that issues reference projects and that issue numbers are unique within a project.
+- **Prompt** — Review server/src/models.js and the issue creation route in server/src/app.js. Explain how project references, validation, and per-project issue numbers work. Identify any limitations. Do not modify files.
+- **How Code0 helped** — It identified the project reference, schema validation, atomic counter increment and compound unique index.
+- **Independent check** — Read both schemas and the issue creation route, including the order of counter allocation and insertion.
+- **Outcome** — Confirmed the allocation behavior. Failed insertions can leave number gaps, and the separate operations do not provide transaction-level reference integrity.
 
-## 3. Trace the React data flow
+## 3. Trace dashboard refresh and errors
 
-- **Code0 activity** — Expanded `client/src` and opened `api.js` and `workspace.jsx` from the file tree.
-- **How it helped** — Located the shared API client and workspace state provider.
-- **Independent check** — Followed the dashboard request through `refresh`, its error handling, and the context values exposed to components.
-- **Outcome** — Confirmed that successful refreshes update dashboard data and the version counter used by the workspace.
+- **Prompt** — Trace the React dashboard refresh in client/src/workspace.jsx and client/src/api.js. Explain loading, errors, and how components update after a save. Cite relevant code and identify one limitation. Do not modify files.
+- **How Code0 helped** — It traced the initial dashboard request, save completion, shared state and version-based list refreshes.
+- **Independent check** — Compared the workspace provider, API client, editor and page components with the explanation.
+- **Outcome** — Confirmed successful refreshes update data and version. A failed refresh can leave previously loaded dashboard data visible.
 
-## 4. Check workflow test coverage
+## 4. Review integration test coverage
 
-- **Code0 activity** — Expanded `server/test` and opened `app.test.js` from the indexed tree.
-- **How it helped** — Located the integration tests covering the API and MongoDB operations.
-- **Independent check** — Read the assertions for project and issue lifecycle, validation responses, and moving issues between projects, then ran the test suite.
-- **Outcome** — The automated checks cover these workflows. See [TESTING.md](TESTING.md) for test instructions and scope.
+- **Prompt** — Review server/test/app.test.js against server/src/app.js. Explain which project and issue workflows and error cases are covered and suggest one useful missing test. Cite files. Do not modify files.
+- **How Code0 helped** — It mapped the existing tests to lifecycle, filtering, validation and issue moves, and suggested testing concurrent issue creation.
+- **Independent check** — Compared assertions with route behavior. Added a test that creates eight issues concurrently and checks their distinct project numbers.
+- **Outcome** — The full test suite and production build passed. See [TESTING.md](TESTING.md) for test instructions.
 
 ## Personal review
 
-Before submission, review the four files and their outcomes in VS Code. Add any personal observations here after completing that review.
+Before submitting, review these files and explain the flows and limitations in your own words. Add your own observations here after that review.
